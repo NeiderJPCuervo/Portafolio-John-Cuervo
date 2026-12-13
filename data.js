@@ -56,7 +56,7 @@ window.PORTFOLIO_DATA = {
     { num: "1", label: "sistema en producción dentro de la empresa donde trabajo" },
     { num: "34", label: "señales de sensores organizadas en un dashboard industrial" },
     { num: "489", label: "paros de planta detectados automáticamente en 4 meses de datos" },
-    { num: "5", label: "módulos en el punto de venta de ferretería, con ventas transaccionales" }
+    { num: "192", label: "pruebas automáticas en el CI de la Torre de Control IA" }
   ],
 
   /* -------------------- 2. PROYECTOS -------------------- */
