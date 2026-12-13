@@ -147,6 +147,11 @@
     if (links && links.code) {
       parts.push(`<a class="btn btn-sm" href="${esc(links.code)}" target="_blank" rel="noopener">${ICONS.github} Ver código</a>`);
     }
+    if (links && links.more) {
+      links.more.forEach((l) => {
+        parts.push(`<a class="btn btn-sm" href="${esc(l.href)}" target="_blank" rel="noopener">${ICONS.github} ${esc(l.label)}</a>`);
+      });
+    }
     if (links && links.demo) {
       parts.push(`<a class="btn btn-sm primary" href="${esc(links.demo)}" target="_blank" rel="noopener">${ICONS.external} Ver demo</a>`);
     }
@@ -190,7 +195,7 @@
     const visual = proj.image ? shot(proj.image, proj.name) : proj.table ? moduleTable(proj.table, proj.roles) : "";
     const decisions = proj.decisions && proj.decisions.length
       ? `<div class="decisions">
-           <h4>Decisiones técnicas</h4>
+           <h3>Decisiones técnicas</h3>
            <ul>${list(proj.decisions, (d) => `<li>${esc(d)}</li>`)}</ul>
          </div>`
       : "";
@@ -675,6 +680,17 @@
      ARRANQUE
      ===================================================================== */
   function init() {
+    try {
+      render();
+    } finally {
+      // Hasta aquí el contenido estaba oculto (ver .js:not(.is-ready) en style.css)
+      // para que el navegador no pinte la página vacía y luego "salte".
+      document.documentElement.classList.add("is-ready");
+    }
+    initInteractions();
+  }
+
+  function render() {
     renderMeta();
     renderHero();
     renderProjects();
@@ -683,7 +699,9 @@
     renderTrayectoria();
     renderContact();
     renderFooter();
+  }
 
+  function initInteractions() {
     initScrollUi();
     initMobileMenu();
     initScrollSpy();

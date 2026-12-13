@@ -1,0 +1,14 @@
+# Cabeceras HTTP que Netlify agrega a cada respuesta.
+# Seguridad: el navegador solo ejecuta scripts de este sitio y solo carga
+# fuentes de Google Fonts; la página no se puede incrustar en otro sitio.
+/*
+  Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; style-src-attr 'unsafe-inline'; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; frame-ancestors 'none'; upgrade-insecure-requests
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: DENY
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=()
+  Cross-Origin-Opener-Policy: same-origin
+
+# Imágenes: el navegador las guarda un día y las revalida en segundo plano.
+/assets/*
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800

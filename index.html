@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>John Neider Cuervo Quintero — Desarrollador de software y datos</title>
+<title>John Neider Cuervo Quintero — Desarrollador de software, datos y DevOps</title>
 <meta name="description" content="Portafolio de John Neider Cuervo Quintero: estudiante de Ingeniería de Software y Datos en Medellín. Observabilidad de agentes de IA con DevOps, sistemas de inventario, punto de venta y dashboards de datos industriales.">
 <meta name="theme-color" content="#0B0F14">
 <link rel="canonical" href="https://portafolio-john-cuervo.netlify.app/">
@@ -12,12 +12,13 @@
 <!-- Open Graph: cómo se ve el link al compartirlo (LinkedIn, WhatsApp, etc.) -->
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://portafolio-john-cuervo.netlify.app/">
-<meta property="og:title" content="John Neider Cuervo Quintero — Desarrollador de software y datos">
+<meta property="og:title" content="John Neider Cuervo Quintero — Desarrollador de software, datos y DevOps">
 <meta property="og:description" content="Observabilidad de agentes de IA con Docker, Kubernetes y OpenTelemetry; sistemas de inventario y punto de venta en Python, y dashboards de datos industriales en React. Disponible para trabajar.">
 <meta property="og:image" content="https://portafolio-john-cuervo.netlify.app/assets/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:locale" content="es_CO">
+<meta property="og:image:alt" content="John Neider Cuervo Quintero, desarrollador de software, datos y DevOps, junto a la consola de la Torre de Control IA.">
 <meta name="twitter:card" content="summary_large_image">
 
 <script type="application/ld+json">
@@ -25,10 +26,12 @@
   "@context": "https://schema.org",
   "@type": "Person",
   "name": "John Neider Cuervo Quintero",
-  "jobTitle": "Desarrollador de software y datos",
+  "jobTitle": "Desarrollador de software, datos y DevOps",
+  "image": "https://portafolio-john-cuervo.netlify.app/assets/john-cuervo.jpg",
+  "knowsAbout": ["Python", "SQL", "React", "Docker", "Kubernetes", "OpenTelemetry", "Observabilidad", "CI/CD", "Análisis de datos"],
   "url": "https://portafolio-john-cuervo.netlify.app/",
   "address": { "@type": "PostalAddress", "addressLocality": "Medellín", "addressCountry": "CO" },
-  "alumniOf": "Institución Universitaria Digital de Antioquia",
+  "alumniOf": { "@type": "CollegeOrUniversity", "name": "Institución Universitaria Digital de Antioquia" },
   "sameAs": [
     "https://github.com/NeiderJPCuervo",
     "https://www.linkedin.com/in/john-neider-cuervo-quintero/"
@@ -41,6 +44,12 @@
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 
 <link rel="stylesheet" href="style.css">
+
+<!-- Los scripts van en el head: así la página no se pinta vacía y luego "salta"
+     cuando se llena (script.js espera a DOMContentLoaded para construirla). -->
+<script src="data.js"></script>
+<script src="icons.js"></script>
+<script src="script.js"></script>
 </head>
 <body>
 
@@ -50,8 +59,8 @@
 
 <header class="nav">
   <div class="nav-inner">
-    <a href="#top" class="nav-mark" aria-label="Inicio">
-      <span class="nav-monogram" aria-hidden="true">JC</span>
+    <a href="#top" class="nav-mark">
+      <span class="nav-monogram">JC</span>
       <span data-nav-name>John Cuervo</span>
     </a>
 
@@ -222,9 +231,6 @@
   <p class="noscript">Este portafolio necesita JavaScript para mostrar su contenido. Puedes ver mis proyectos en <a href="https://github.com/NeiderJPCuervo">github.com/NeiderJPCuervo</a>.</p>
 </noscript>
 
-<script src="data.js"></script>
-<script src="icons.js"></script>
-<script src="script.js"></script>
 
 </body>
 </html>
