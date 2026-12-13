@@ -35,6 +35,8 @@
 
 *{ box-sizing: border-box; }
 [hidden]{ display: none !important; }
+/* Mientras script.js construye la página, el contenido no se pinta (evita saltos de diseño). */
+.js:not(.is-ready) main{ visibility: hidden; }
 html{ scroll-behavior: smooth; scroll-padding-top: calc(var(--nav-h) + 12px); }
 
 body{
@@ -172,13 +174,14 @@ nav.links a.active{ color: var(--ink); background: var(--surface-3); }
 }
 .btn:hover{ border-color: var(--ink-faint); background: var(--surface-3); transform: translateY(-1px); }
 .btn.primary{
-  background: var(--accent);
-  border-color: var(--accent);
+  /* #1F6FEB: el blanco encima llega a 4.6:1 de contraste (WCAG AA) */
+  background: #1F6FEB;
+  border-color: #1F6FEB;
   color: #fff;
 }
 .btn.primary:hover{
-  background: #4593F8;
-  border-color: #4593F8;
+  background: #1158C7;
+  border-color: #1158C7;
   box-shadow: 0 10px 28px -10px rgba(47,129,247,0.7);
 }
 .btn-sm{ padding: 8px 12px; font-size: 12.5px; }
@@ -695,7 +698,7 @@ h1,h2,h3,h4{
 .role-pill.vendor{ color: var(--green); background: var(--green-soft); }
 
 /* ---- Decisiones técnicas ---- */
-.decisions h4,
+.decisions h3,
 .principles h3{
   font-family: var(--font-mono);
   font-size: 11.5px;
@@ -1153,8 +1156,8 @@ footer{
   gap: 12px 24px;
   flex-wrap: wrap;
 }
-footer a{ color: var(--accent-ink); text-decoration: none; }
-footer a:hover{ text-decoration: underline; }
+footer a{ color: var(--accent-ink); text-decoration: underline; text-underline-offset: 3px; }
+footer a:hover{ text-decoration-thickness: 2px; }
 
 /* ---------- Aparición al hacer scroll (solo si hay JS) ---------- */
 .js .reveal{
@@ -1358,3 +1361,29 @@ footer a:hover{ text-decoration: underline; }
     transition-duration: 0.01ms !important;
   }
 }
+
+/* ---- Página 404 ---- */
+.not-found{
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 18px;
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 48px var(--gutter);
+}
+.not-found .nf-code{
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  letter-spacing: 0.08em;
+  color: var(--accent-ink);
+}
+.not-found h1{
+  font-family: var(--font-display);
+  font-size: clamp(32px, 6vw, 48px);
+  line-height: 1.1;
+  color: var(--ink);
+}
+.not-found p{ color: var(--ink-soft); }

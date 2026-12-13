@@ -13,7 +13,7 @@ window.PORTFOLIO_DATA = {
 
   /* -------------------- 0. DATOS GENERALES / SEO -------------------- */
   meta: {
-    siteTitle: "John Neider Cuervo Quintero — Desarrollador de software y datos",
+    siteTitle: "John Neider Cuervo Quintero — Desarrollador de software, datos y DevOps",
     siteDescription: "Portafolio de John Neider Cuervo Quintero: estudiante de Ingeniería de Software y Datos en Medellín. Observabilidad de agentes de IA con DevOps, sistemas de inventario, punto de venta y dashboards de datos industriales.",
     navName: "John Cuervo"
   },
@@ -29,7 +29,7 @@ window.PORTFOLIO_DATA = {
     roleLine: "Estudiante de Ingeniería de Software y Datos · IU Digital de Antioquia",
 
     // Foto de perfil (cuadrada). Pon null para mostrar tus iniciales.
-    photo: "assets/john-cuervo.jpg",
+    photo: "assets/john-cuervo-160.jpg",
 
     // Hoja de vida: guarda tu PDF como cv.pdf en esta carpeta y cambia null
     // por "cv.pdf". Aparecerá un botón "Descargar CV" en el menú y el hero.
@@ -87,7 +87,7 @@ window.PORTFOLIO_DATA = {
         summary: "Plataforma para observar y operar agentes de IA en producción: cada respuesta trae su costo, latencia, calidad y traza, y cada alerta llega con su runbook.",
         problem: "Un agente de IA en producción puede fallar, ponerse lento, gastar de más o ser engañado con prompt injection, y sin telemetría nadie se entera hasta que el cliente se queja. El cuello de botella de la IA no es el modelo: es operarlo.",
         solution: "Un agente de ejemplo (el asistente de una ferretería, en FastAPI con herramientas sobre SQLite) emite trazas, métricas y logs con OpenTelemetry hacia Prometheus, Tempo y Loki. Tres dashboards de Grafana muestran señales doradas, SLO, costos en dólares y ataques bloqueados; siete alertas como código avisan por Telegram, y una consola web en React muestra la telemetría de cada respuesta. Todo arranca con un comando, en Docker Compose o en Kubernetes.",
-        result: "En un simulacro de caos real la alerta crítica se disparó a los 6 minutos con su runbook y el sistema volvió a la normalidad tras la recuperación. Lo respaldan 192 pruebas automáticas y 23 preguntas doradas, y la v0.1.0 se publicó con imágenes escaneadas, SBOM y procedencia firmada.",
+        result: "En un simulacro de caos real la alerta crítica se disparó a los 6 minutos con su runbook y el sistema volvió a la normalidad tras la recuperación. Lo respaldan 192 pruebas automáticas y 23 preguntas doradas, y cada versión (ya va en la v0.2.0) se publica con imágenes escaneadas, SBOM y procedencia firmada.",
         decisions: [
           "Proveedor de IA simulado por defecto: todo el stack corre gratis en un portátil de 6 GB y en el CI; Ollama o Claude se activan con un comando.",
           "Modo guardián: al 80 % del tope de gasto diario baja de Opus a Haiku y al 100 % pasa al simulado; si un modelo falla o se pone lento, baja un escalón solo.",
@@ -96,7 +96,7 @@ window.PORTFOLIO_DATA = {
         ],
         stack: ["Python", "FastAPI", "OpenTelemetry", "Prometheus", "Grafana", "Docker", "Kubernetes", "GitHub Actions", "React", "TypeScript"],
         image: {
-          src: "assets/projects/torre-control-ia.png",
+          src: "assets/projects/torre-control-ia.webp",
           alt: "Consola de la Torre de Control IA: tarjetas de solicitudes por minuto, tasa de error, latencia p95, calidad e intentos de injection; un chat con el agente de la ferretería donde cada respuesta muestra herramientas, tokens, costo y latencia, un intento de prompt injection bloqueado, y paneles de presupuesto de error, modo guardián y gasto.",
           width: 1440,
           height: 900,
@@ -128,7 +128,7 @@ window.PORTFOLIO_DATA = {
         ],
         stack: ["React", "Vite", "Recharts", "Node.js", "SheetJS (xlsx)"],
         image: {
-          src: "assets/projects/dashboard-planta.png",
+          src: "assets/projects/dashboard-planta.webp",
           alt: "Dashboard de la planta: tarjetas de disponibilidad, paros y alarmas, línea de tiempo de estado operativo, un sensor marcado como sin señal y gráficas de temperatura por etapa.",
           width: 1440,
           height: 900,
@@ -215,7 +215,53 @@ window.PORTFOLIO_DATA = {
        visual: "image" (captura), "snippet" (líneas de código reales) o "steps" (fases). */
     more: [
       {
-        code: "SIM-05",
+        code: "OPS-05",
+        name: "Galaxy A55: del scraping a la nube",
+        status: { label: "Académico · en la nube", tone: "violet" },
+        categories: ["devops", "datos", "web"],
+        summary: "Scraper de Mercado Libre Colombia que terminó como app web probada, empaquetada en Docker y desplegada sola en la nube.",
+        details: "Captura con Selenium, BeautifulSoup y Scrapy, análisis con pandas y una app FastAPI con tablero y API REST con filtros. El CI corre ruff y pytest en Python 3.12 y 3.13 y prueba la imagen Docker; Render solo despliega main cuando los checks pasan, y un workflow verifica que producción sirva el commit validado.",
+        stack: ["Python", "FastAPI", "Scrapy", "Docker", "GitHub Actions"],
+        visual: {
+          type: "steps",
+          title: "pipeline CI/CD",
+          lines: [
+            "Issue y rama feature/*",
+            "PR: ruff + pytest (3.12 y 3.13)",
+            "Imagen Docker + smoke test",
+            "Render despliega si el CI pasa",
+            "/salud confirma el commit"
+          ]
+        },
+        links: { code: "https://github.com/NeiderJPCuervo/EA3-DevOps-Scraping-GalaxyA55", demo: "https://neiderjpcuervo.github.io/EA3-DevOps-Scraping-GalaxyA55/" }
+      },
+      {
+        code: "WEB-06",
+        name: "Plataforma de películas y series",
+        status: { label: "Académico", tone: "violet" },
+        categories: ["web", "gestion"],
+        summary: "API REST y aplicación React para administrar géneros, directores, productoras, tipos y el catálogo de películas y series.",
+        details: "La API en Express y MongoDB aplica las reglas del caso de estudio: una producción solo acepta género, director y productora activos (400), el serial y la URL no se repiten (409) y no se borra un registro en uso. Se prueba con supertest sobre una MongoDB en memoria. El frontend en React consume la API con Axios y React Router.",
+        stack: ["Node.js", "Express", "MongoDB", "React", "Vite"],
+        visual: {
+          type: "steps",
+          title: "api-rest + app-react",
+          lines: [
+            "MongoDB: 5 colecciones con Mongoose",
+            "API REST con Express",
+            "Reglas de negocio (400 y 409)",
+            "Pruebas con supertest",
+            "Frontend en React 19 + Vite"
+          ]
+        },
+        links: {
+          code: "https://github.com/NeiderJPCuervo/api-rest-peliculas-iud",
+          more: [{ label: "Ver frontend", href: "https://github.com/NeiderJPCuervo/app-react-peliculas-iud" }],
+          demo: null
+        }
+      },
+      {
+        code: "SIM-07",
         name: "Simulación de colas bancarias",
         status: { label: "Finalizado", tone: "gray" },
         categories: ["datos"],
@@ -237,7 +283,7 @@ window.PORTFOLIO_DATA = {
         links: { code: "https://github.com/NeiderJPCuervo/Simulacion_Banco", demo: null }
       },
       {
-        code: "BIG-06",
+        code: "BIG-08",
         name: "Big Data con Databricks",
         status: { label: "Académico · en pareja", tone: "violet" },
         categories: ["datos"],
@@ -258,7 +304,7 @@ window.PORTFOLIO_DATA = {
         links: { code: "https://github.com/NeiderJPCuervo/Actividad_2_BigData", demo: null }
       },
       {
-        code: "WEB-07",
+        code: "WEB-09",
         name: "Amigo Secreto",
         status: { label: "Finalizado", tone: "gray" },
         categories: ["web"],
@@ -267,7 +313,7 @@ window.PORTFOLIO_DATA = {
         stack: ["HTML", "CSS", "JavaScript"],
         visual: {
           type: "image",
-          src: "assets/projects/amigo-secreto.png",
+          src: "assets/projects/amigo-secreto.webp",
           alt: "Pantalla de Amigo Secreto con el campo para escribir nombres y los botones Sortear amigo y Reiniciar juego.",
           width: 1280,
           height: 800,
@@ -305,17 +351,17 @@ window.PORTFOLIO_DATA = {
       {
         name: "Lenguajes",
         items: ["Python", "SQL", "JavaScript", "Java"],
-        evidence: "POS, inventario y simulación en Python · dashboard en JavaScript · POO en Java"
+        evidence: "Torre, POS, inventario y simulación en Python · dashboard y API de películas en JavaScript · POO en Java"
       },
       {
-        name: "Web & frontend",
-        items: ["HTML", "CSS", "React", "TypeScript", "Vite", "Recharts"],
-        evidence: "Dashboard de planta · consola de la Torre · Amigo Secreto · este portafolio"
+        name: "Web y APIs",
+        items: ["HTML", "CSS", "React", "TypeScript", "Vite", "FastAPI", "Node.js / Express", "MongoDB"],
+        evidence: "Consola de la Torre · dashboard de planta · API de películas · este portafolio"
       },
       {
         name: "Datos",
-        items: ["SQLite / MySQL", "pandas", "NumPy", "PySpark", "Spark SQL", "Databricks", "ETL"],
-        evidence: "ETL del dashboard · simulación bancaria · Big Data con Databricks"
+        items: ["SQLite / MySQL", "pandas", "NumPy", "PySpark", "Spark SQL", "Databricks", "ETL", "Web scraping"],
+        evidence: "ETL del dashboard · scraping del Galaxy A55 · simulación bancaria · Big Data con Databricks"
       },
       {
         name: "Escritorio",
